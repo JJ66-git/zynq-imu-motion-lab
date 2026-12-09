@@ -1,0 +1,11 @@
+* text=auto
+*.sh text eol=lf
+*.cmd text eol=crlf
+*.py text eol=lf
+*.csv text eol=lf
+*.bit binary
+*.npz binary
+*.zip binary
+*.mp4 binary
+*.pdf binary
+*.png binary

@@ -1,0 +1,28 @@
+[
+  {
+    "id": "20261127_220504_066281_digit",
+    "truth": "2",
+    "previous": "1",
+    "offline": {
+      "candidate": null,
+      "nearest": 1,
+      "source": "公开模板",
+      "margin": 0.0035,
+      "public_distance": 0.4564,
+      "reason": "距离超出公开验证范围"
+    }
+  },
+  {
+    "id": "20261127_220541_978178_digit",
+    "truth": "2",
+    "previous": null,
+    "offline": {
+      "candidate": 2,
+      "nearest": 2,
+      "source": "公开模板",
+      "margin": 0.0965,
+      "public_distance": 0.379,
+      "reason": ""
+    }
+  }
+]

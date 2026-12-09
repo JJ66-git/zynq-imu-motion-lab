@@ -1,0 +1,121 @@
+{
+  "grade": "优质",
+  "checks": [
+    {
+      "label": "记录完整",
+      "ok": true,
+      "detail": "1681 组，缺号 0，时间异常 0",
+      "essential": true
+    },
+    {
+      "label": "记录时长",
+      "ok": true,
+      "detail": "16.81 s；基础 4 s，优质 8 s",
+      "essential": true
+    },
+    {
+      "label": "传感器量程",
+      "ok": true,
+      "detail": "0 组接近 ±2 g 或 ±250 °/s；超过 1% 建议减小幅度",
+      "essential": true
+    },
+    {
+      "label": "起始静止",
+      "ok": true,
+      "detail": "检查首 1 s 的重力模长、角速度和三轴波动；录制后先停 2 s",
+      "essential": true
+    },
+    {
+      "label": "起始姿态",
+      "ok": true,
+      "detail": "模块 X 轴沿小臂，开始时小臂接近水平，供电脑回放校零",
+      "essential": true
+    },
+    {
+      "label": "有效转动",
+      "ok": true,
+      "detail": "Z 轴相对起始均值超过 12 °/s，连续至少 0.12 s",
+      "essential": true
+    },
+    {
+      "label": "双向运镜",
+      "ok": true,
+      "detail": "分别检查正、反方向的持续转动",
+      "essential": false
+    },
+    {
+      "label": "结束停稳",
+      "ok": true,
+      "detail": "末尾留约 1 s 静止",
+      "essential": false
+    },
+    {
+      "label": "优质时长",
+      "ok": true,
+      "detail": "16.81 s，建议至少 8 s",
+      "essential": false
+    },
+    {
+      "label": "量程余量",
+      "ok": true,
+      "detail": "整段无接近满量程的样本",
+      "essential": false
+    },
+    {
+      "label": "发布速率",
+      "ok": true,
+      "detail": "按板端文件发布时间和样本增量估计 99.9 组/s",
+      "essential": false
+    },
+    {
+      "label": "轻抖区间标注",
+      "ok": true,
+      "detail": "标注内 293 组，需至少 0.5 s 才比较 RMS",
+      "essential": false
+    },
+    {
+      "label": "标注段有可见波动",
+      "ok": true,
+      "detail": "原始 Z 轴交流 RMS 17.7 °/s，跨过均值 ±2 °/s 的往返换向 6 次；优质要求 RMS ≥3 且换向 ≥2 次",
+      "essential": false
+    }
+  ],
+  "n": 1681,
+  "seconds": 16.81,
+  "gaps": 0,
+  "near": 0,
+  "observed_hz": 99.88,
+  "rms": {
+    "raw": 17.712,
+    "filtered": 11.969,
+    "n": 293,
+    "change": 32.4
+  },
+  "rules": "P2-质量规则 1.0",
+  "task_name": "运镜防抖",
+  "peak": 53.4,
+  "id": "20261127_213540_341982_pan",
+  "trial": {
+    "task": "pan",
+    "subject": "操作者 A",
+    "digit": "",
+    "note": "扩采G3R2"
+  },
+  "marks": {
+    "begin": 134646,
+    "end": 134939
+  },
+  "hardware": {
+    "board": "启明星 Zynq-7020",
+    "port": "P2",
+    "imu": "MPU-6050",
+    "address": "0x68",
+    "odr_hz": 100,
+    "accel_g": 2,
+    "gyro_dps": 250,
+    "lowpass_hz": 1.5
+  },
+  "time_basis": "ms 由 FIFO 序号按 10 ms 重建；发布速率按板端文件发布时间独立估计。",
+  "rms_method": "标注段内分别去均值后计算原始 Z 和因果一阶 1.5 Hz 低通输出的 RMS；原始 RMS 小于 1 °/s 时不报百分比。",
+  "marker_method": "轻抖标记按最近一批的样本序号与电脑单调时钟估算，适合段级对照。"
+}

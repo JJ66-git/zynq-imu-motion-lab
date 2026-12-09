@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>动作采集台 · 启明星</title><link rel="stylesheet" href="/ui.css"></head>
+<body>
+<header><div class="frame header"><a class="brand" href="#top"><span class="waveicon" aria-hidden="true">∿</span>动作采集台</a><nav><a href="#top">采集现场</a><a href="#archive">实验记录</a></nav><button class="btn ghost" id="linkBtn">连接板卡</button></div></header>
+<main class="frame" id="top">
+<div class="titlebar"><div><p class="device">启明星 Zynq-7020 <span>/</span> GY-521</p><h1>六轴动作录制</h1></div><div id="liveTag" class="pill"><i></i><span>等待连接</span></div></div>
+<div class="layout">
+<section class="plotcard"><div class="plothead"><div><p class="plotk">传感器信号</p><h2 id="plotTitle">Z 轴角速度</h2></div><div class="scopeunit" id="plotUnit">°/s</div></div>
+<div class="seg" id="axes" aria-label="波形通道"><button data-axis="z" class="sel">原始 / 低通</button><button data-axis="g">角速度 XYZ</button><button data-axis="a">加速度 XYZ</button></div>
+<div class="graph"><canvas id="live" aria-label="最近五秒实测波形"></canvas><div id="noWave">连接板卡后显示最近 5 秒波形</div></div>
+<div class="legend" id="legend"></div><div class="kpis">
+<div><label>板端发布速率</label><strong id="rate">—</strong><small>组/s</small></div>
+<div><label>录制时长</label><strong id="elapsed">0.0</strong><small>s</small></div>
+<div><label>已保存样本</label><strong id="samples">0</strong><small>组</small></div>
+</div></section>
+<section class="control card"><div class="cardtitle"><h2>本次采集</h2><span id="phase">待开始</span></div>
+<div class="formrow"><label>实验类型<select id="task"><option value="pan">运镜防抖</option><option value="still">静止参考</option><option value="digit">数字空写</option></select></label><label>操作者<input id="subject" placeholder="如：组员 A" maxlength="48"></label></div>
+<div id="digitWrap" hidden><label>预期书写数字<select id="digit"><option value="">请选择真值</option></select></label></div>
+<label class="notefield">试次备注 <small>选填</small><input id="note" maxlength="240" placeholder="如：右臂，慢速，第二次"></label>
+<div class="prehead"><h3>准备检查</h3><small id="checkCount">0 / 5</small></div>
+<div class="checks" id="checks"></div>
+<label class="tickbox"><input type="checkbox" id="prepared"><span>模块已固定，导线留有转动余量</span></label>
+<div id="cue" role="status">连接板卡后，静置小臂约两秒。</div>
+<div class="actionrow"><button class="btn mainbtn" id="record" disabled>●　开始采集</button><button id="mark" class="btn markbtn" hidden>标记轻抖开始</button></div>
+</section></div>
+
+<section class="result card" id="result" hidden><div class="cardtitle"><div><p class="device" id="resultTask"></p><h2>本次数据评估</h2></div><b class="grade" id="grade"></b></div>
+<p id="verdict"></p><div class="resultlayout"><div><div class="minihead">Z 轴原始与低通 <span>°/s · 1.5 Hz</span></div><canvas id="resultPlot" aria-label="整段原始和滤波角速度"></canvas><div id="rms"></div></div><div id="reasons"></div></div>
+<div class="export"><span id="savePath"></span><a id="replay" class="btn" target="_blank" rel="noopener">三维回放 ↗</a><a id="csv" class="btn">六轴 CSV</a><a id="svg" class="btn">波形 SVG</a><a id="json" class="btn">质量 JSON</a><button id="openTrial" class="btn">打开文件夹</button></div></section>
+
+<section class="archive card" id="archive"><div class="cardtitle"><div><p class="device">本机保存</p><h2>实验记录</h2></div><div class="flex"><a class="btn ghost" href="/api/summary.csv">试次汇总 CSV</a><button id="rulesBtn" class="btn ghost">评估规则</button><button id="folder" class="btn">记录目录 ↗</button></div></div><div id="history"></div></section>
+</main>
+<dialog id="login"><form id="loginForm"><div class="cardtitle"><h2 id="loginTitle">连接启明星</h2><button type="button" class="x" data-close="login" aria-label="关闭">×</button></div><p id="loginInfo">通过网线登录 xilinx@192.168.2.99。密码仅用于本次连接。</p><label>板端账户密码<input type="password" id="password" autocomplete="off" placeholder="输入 SSH 密码"></label><button class="btn mainbtn" id="loginSubmit">连接并检查</button></form></dialog>
+<dialog id="rules"><div class="cardtitle"><h2>怎样评估一条记录</h2><button class="x" data-close="rules" aria-label="关闭">×</button></div>
+<p>这是本组的采集筛选规则 1.0。每段都保存原始 CSV、波形和判定依据。统计准确率时保留所有预先安排的试次。</p>
+<ul><li><b>基础有效性</b>　来源为 P2，至少 4 秒，序号和时间连续，接近满量程的样本占比不超过 1%。前 1 秒应静止，首段角速度均值模长低于 12 °/s，加速度模长在 850–1150 mg 内；三轴 5%–95% 分位跨度分别不超过 4 °/s 和 45 mg。</li>
+<li><b>按任务判断</b>　运镜至少有一次 Z 轴转速超过起始均值 ±12 °/s 并持续 0.12 秒；空写看三轴合转速，并核对预选数字；静止参考至少九成完整秒满足静止条件，修正后峰值低于 15 °/s。动态实验还检查起始小臂是否接近水平。</li>
+<li><b>优质</b>　全部基础条件满足，并有至少 8 秒、末尾静止、无近满量程样本。运镜还需双向动作及至少 0.5 秒的轻抖标注，标注段原始 Z 轴交流 RMS ≥3 °/s，并至少两次跨越均值 ±2 °/s 的滞回带。可以估算发布速率时，优质范围为 90–110 组/s。未满足附加项则为「合格」，基础项未通过则「建议重采」。</li>
+<li><b>时间和对照</b>　CSV 时间按传感器 FIFO 的 100 Hz 标称采样率重建；页面发布速率由板端发布时刻单独估计。滤波好坏和识别正误均不参与评级。人工标注是段级定位，阴影区用于同段 RMS 对比。</li></ul></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="/ui.js"></script></body></html>

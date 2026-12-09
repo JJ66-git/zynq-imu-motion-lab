@@ -1,0 +1,62 @@
+% 统一采用 TeX Live 内置 Fandol 思源/方正风格中文字体（全字符集一致，无子集回退混排问题），
+% 搭配青绿色（refteal）与深石板灰（refink）的工程报告版式。
+\usepackage[a4paper,left=19.5mm,right=19.5mm,top=18.2mm,bottom=17.8mm,
+            headheight=22pt,headsep=14pt,footskip=24pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,graphicx,caption,enumitem,xcolor,fancyhdr,tikz,float}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{refteal}{HTML}{0F766E}
+\definecolor{refpale}{HTML}{F0FDFA}
+\definecolor{refink}{HTML}{1E293B}
+\definecolor{refmuted}{HTML}{64748B}
+\definecolor{refrule}{HTML}{ABCFCB}
+\definecolor{refwarm}{HTML}{AD491E}
+\hypersetup{linkcolor=refteal,urlcolor=refteal,citecolor=refteal}
+\setmainfont{NotoSerif-Regular.ttf}[BoldFont=NotoSerif-Bold.ttf,ItalicFont=NotoSerif-Italic.ttf]
+\setsansfont{NotoSans-Regular.ttf}[BoldFont=NotoSans-Bold.ttf]
+\setmonofont{NotoSansMono-Regular.ttf}[BoldFont=NotoSansMono-Bold.ttf]
+% 正文与标题中文统一使用 Fandol 全字库，避免新增汉字触发字体回退造成笔画粗细不均。
+\setCJKmainfont[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}
+\setCJKsansfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}
+\setCJKmonofont{FandolFang-Regular.otf}
+\linespread{1.14}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{.15em}
+\raggedbottom
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.78}
+\ctexset{
+  section={format=\sffamily\bfseries\color{refteal}\fontsize{13.8}{18}\selectfont,
+           beforeskip=.85em,afterskip=.42em,afterindent=false},
+  subsection={format=\sffamily\bfseries\color{refink}\fontsize{11.6}{15}\selectfont,
+              beforeskip=.68em,afterskip=.30em,afterindent=false}}
+\DeclareCaptionFont{refcaption}{\sffamily\small\color{refink}}
+\DeclareCaptionFont{refnumber}{\sffamily\bfseries\color{refteal}}
+\captionsetup{font=refcaption,labelfont=refnumber,labelsep=colon,skip=4pt,hypcap=false}
+\setlist{leftmargin=2.0em,topsep=.24em,itemsep=.12em,parsep=0pt}
+\setlist[itemize]{label={\color{refteal}\ensuremath{\bullet}}}
+\renewcommand{\arraystretch}{1.12}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\AtBeginEnvironment{tabular}{\sffamily}
+\AtBeginEnvironment{tabularx}{\sffamily}
+\AtBeginEnvironment{tabular*}{\sffamily}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{refmuted}电路、信号与系统\quad 实验 4}
+\fancyhead[R]{\sffamily\small\color{refmuted}手持运镜防抖与空写数字识别\enspace·\enspace 实验报告}
+\fancyfoot[C]{\sffamily\small\color{refmuted}\thepage}
+\renewcommand{\headrule}{\vbox to 0pt{\color{refrule}\hrule height .35pt width\headwidth\vss}}
+\fancypagestyle{refcoverpage}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrule}{}}
+\AtBeginDocument{\color{refink}}
+\newcommand{\refcover}[2]{%
+  \thispagestyle{refcoverpage}%
+  \noindent{\sffamily\small\bfseries\color{refteal}深圳理工大学\quad 算力微电子学院\quad 电路、信号与系统（实验 4）}\par
+  \vspace{.25em}\noindent{\sffamily\bfseries\fontsize{17.3}{22}\selectfont #1}\par
+  \vspace{.25em}\noindent{\sffamily\fontsize{12}{16}\selectfont\color{refteal}#2}\par
+  \vspace{.40em}{\color{refrule}\hrule height .3pt}\vspace{.40em}}
+\newcommand{\refbox}[2]{%
+  \par\smallskip\begingroup\setlength{\fboxsep}{4.5pt}\noindent
+  \colorbox{refpale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \small\raggedright{\sffamily\bfseries\color{refteal}#1}\enspace #2}}%
+  \endgroup\par\smallskip}

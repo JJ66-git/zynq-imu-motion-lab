@@ -1,0 +1,111 @@
+{
+  "real_wave": {
+    "n": 500,
+    "p50_ms": 10.319638498534914,
+    "p95_ms": 21.660144996247254,
+    "max_ms": 39.53115000005346,
+    "best_rtt_ms": 2,
+    "gaps": 0
+  },
+  "real_still": {
+    "click_to_draw_ms": [
+      989
+    ],
+    "board": {
+      "status": "拒识",
+      "candidate": null,
+      "reason": "只有小幅晃动或笔画太短",
+      "compute_ms": 120.74,
+      "stop_to_result_ms": 984.21,
+      "up": 10020
+    }
+  },
+  "manual": {
+    "truth_confirmed": 9,
+    "candidate": 6,
+    "compute_ms": 1360.19,
+    "board_stop_to_result_ms": 2266.47,
+    "pc_click_to_draw_ms": null
+  },
+  "paced_replay": {
+    "example": "20261205_205620_636276",
+    "click_to_draw_ms": [
+      1404,
+      2225.60000000149,
+      1372.3999999985099
+    ],
+    "results": [
+      9,
+      9,
+      9
+    ]
+  },
+  "grip_holdout": {
+    "refs": {
+      "0": 2,
+      "6": 2,
+      "9": 2
+    },
+    "cases": [
+      {
+        "index": 8,
+        "truth": 9,
+        "before": 9,
+        "after": 9
+      },
+      {
+        "index": 9,
+        "truth": 9,
+        "before": 9,
+        "after": 9
+      },
+      {
+        "index": 10,
+        "truth": 6,
+        "before": 0,
+        "after": 0
+      },
+      {
+        "index": 11,
+        "truth": 0,
+        "before": null,
+        "after": null
+      },
+      {
+        "index": 12,
+        "truth": 9,
+        "before": 9,
+        "after": 9
+      },
+      {
+        "index": 13,
+        "truth": 6,
+        "before": 0,
+        "after": 0
+      },
+      {
+        "index": 14,
+        "truth": 6,
+        "before": null,
+        "after": null
+      },
+      {
+        "index": 15,
+        "truth": 0,
+        "before": 0,
+        "after": 0
+      }
+    ]
+  },
+  "after_cold_boot": {
+    "n": 386,
+    "p50_ms": 10.050726999616018,
+    "p95_ms": 21.94472900076653,
+    "max_ms": 32.53001500148093,
+    "reference_rtt_ms": 1.8999999985098839,
+    "first_seq": 6964,
+    "later_seq": 7484,
+    "ws_restarts": 0,
+    "p2_restarts": 0
+  }
+}

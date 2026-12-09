@@ -1,0 +1,89 @@
+{
+  "id": "20261129_204449_273153",
+  "mode": "本机校准",
+  "truth": 2,
+  "slot": 4,
+  "protocol": "手持六轴-v2",
+  "sensor": "MPU-6050 / P2",
+  "nominal_hz": 100,
+  "first": {
+    "candidate": null,
+    "reason": "起笔前没有停稳",
+    "source": "采集中断"
+  },
+  "public_first": {
+    "candidate": null,
+    "reason": "起笔前没有停稳",
+    "source": "采集中断"
+  },
+  "calibration_used": false,
+  "rows": 221,
+  "quality": {
+    "version": "手持六轴-v2",
+    "grade": "建议重采",
+    "checks": [
+      {
+        "name": "六轴与序号",
+        "ok": false,
+        "detail": "起笔前没有停稳",
+        "essential": true
+      },
+      {
+        "name": "起笔前静止",
+        "ok": false,
+        "detail": "开头 1 秒保持自然握法，手和线都停稳",
+        "essential": true
+      },
+      {
+        "name": "收笔后静止",
+        "ok": false,
+        "detail": "末尾 1 秒停在收笔处，不回移",
+        "essential": true
+      },
+      {
+        "name": "完整时长",
+        "ok": false,
+        "detail": "2.21 s；完整记录 3.2–16 s",
+        "essential": true
+      },
+      {
+        "name": "确有书写动作",
+        "ok": false,
+        "detail": "中段累计 0.00 s，最长连续 0.00 s；至少 0.45 s 和 0.12 s",
+        "essential": true
+      },
+      {
+        "name": "传感器量程",
+        "ok": true,
+        "detail": "0 组接近满量程；超过 1% 需减小幅度",
+        "essential": true
+      },
+      {
+        "name": "优质量程余量",
+        "ok": true,
+        "detail": "优质要求全段无近满量程样本",
+        "essential": false
+      },
+      {
+        "name": "优质记录长度",
+        "ok": false,
+        "detail": "建议写字 2–5 秒，总长 4–12 秒",
+        "essential": false
+      },
+      {
+        "name": "提示窗覆盖",
+        "ok": false,
+        "detail": "0% 的活动样本位于书写窗；看到“写”后再动，收笔停在末端",
+        "essential": false
+      }
+    ],
+    "n": 221,
+    "missing": 0,
+    "near": 0,
+    "active_samples": 0,
+    "longest_active": 0,
+    "activity_in_window": 0.0,
+    "cues": {},
+    "problem": "起笔前没有停稳"
+  }
+}

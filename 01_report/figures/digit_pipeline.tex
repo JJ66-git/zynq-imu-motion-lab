@@ -1,0 +1,55 @@
+% 空写数字 0-9 的离线非因果六轴信号处理与多域分类流程图（矢量 TikZ）
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  stage/.style={
+    draw=refteal!78!black, rounded corners=2.5pt, fill=refpale,
+    align=center, minimum height=1.68cm, inner xsep=4pt, inner ysep=5pt,
+    font=\sffamily\footnotesize, text=refink
+  },
+  stage2/.style={
+    draw=refink!48, rounded corners=2.5pt, fill=black!2,
+    align=center, minimum height=1.68cm, inner xsep=4pt, inner ysep=5pt,
+    font=\sffamily\footnotesize, text=refink
+  },
+  outbox/.style={
+    draw=refwarm!82!black, rounded corners=2.5pt, fill=refwarm!6,
+    align=center, minimum height=1.68cm, inner xsep=4pt, inner ysep=5pt,
+    font=\sffamily\footnotesize, text=refink
+  },
+  flow/.style={-{Stealth[length=2.1mm,width=1.4mm]}, draw=refteal!85!black, line width=.8pt}
+]
+  % 第一行（y = 3.35）：信号预处理与时空归一化（每框严格三行，无折行拉宽）
+  \node[stage, text width=5.65cm] (s1) at (2.90, 3.35)
+    {\textbf{1. 完整性与静息门控}\\[3pt]
+     100 Hz 六轴，核验连续序号与量程\\
+     前后 70 点（7$\times$100 ms 均值）判稳};
+  \node[stage, text width=5.85cm] (s2) at (9.30, 3.35)
+    {\textbf{2. 离线零相位滤波（非因果）}\\[3pt]
+     3 点中值去尖峰；加 0.35–4 Hz 带通\\
+     角速度去偏+4 Hz 低通（正反向滤波）};
+  \node[stage, text width=5.65cm] (s3) at (15.70, 3.35)
+    {\textbf{3. 能量裁段与双对齐}\\[3pt]
+     1.5\%–98.5\% 累计能量裁除空等段\\
+     分模态归一 $\to$ 40 进度点 + 重力基对齐};
+
+  % 第二行（y = 0.65）：多域特征匹配、保守融合与个人复核
+  \node[stage2, text width=5.65cm] (s4) at (2.90, 0.65)
+    {\textbf{4. 时域弹性匹配与端点几何}\\[3pt]
+     带限 DTW（$|i-j|\le 5$）+ 相位内积\\
+     0/6/9 零速漂校正积分起止闭合特征};
+  \node[stage2, text width=5.85cm] (s5) at (9.30, 0.65)
+    {\textbf{5. 多域双路保守复核（v4.0）}\\[3pt]
+     进度域 1–7 阶谐波与轴间互谱 $C_i C_j^*$\\
+     3 层纯 NumPy 1D 短卷积（一致方改判）};
+  \node[outbox, text width=5.65cm] (s6) at (15.70, 0.65)
+    {\textbf{6. 姿态门控个人复核（v4.1）}\\[3pt]
+     起笔重力夹角 $\le 45^\circ$，竞争比 $<0.90$\\
+     LOO 半径核验 $\to$ \textbf{0–9／拒识／异常}};
+
+  % 箭头连线（清晰走两行中间走廊 y = 2.00）
+  \draw[flow] (s1.east) -- (s2.west);
+  \draw[flow] (s2.east) -- (s3.west);
+  \draw[flow] (s3.south) -- (15.70, 2.00) -- (2.90, 2.00) -- (s4.north);
+  \draw[flow] (s4.east) -- (s5.west);
+  \draw[flow] (s5.east) -- (s6.west);
+\end{tikzpicture}

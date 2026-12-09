@@ -1,0 +1,101 @@
+{
+  "grade": "合格",
+  "checks": [
+    {
+      "label": "记录完整",
+      "ok": true,
+      "detail": "12000 组，缺号 0，时间异常 0",
+      "essential": true
+    },
+    {
+      "label": "记录时长",
+      "ok": true,
+      "detail": "120.00 s；基础 4 s，优质 8 s",
+      "essential": true
+    },
+    {
+      "label": "传感器量程",
+      "ok": true,
+      "detail": "117 组接近 ±2 g 或 ±250 °/s；超过 1% 建议减小幅度",
+      "essential": true
+    },
+    {
+      "label": "起始静止",
+      "ok": true,
+      "detail": "检查首 1 s 的重力模长、角速度和三轴波动；录制后先停 2 s",
+      "essential": true
+    },
+    {
+      "label": "起始姿态",
+      "ok": true,
+      "detail": "模块 X 轴沿小臂，开始时小臂接近水平，供电脑回放校零",
+      "essential": true
+    },
+    {
+      "label": "书写动作",
+      "ok": true,
+      "detail": "三轴合角速度相对起始均值超过 12 °/s，连续至少 0.12 s",
+      "essential": true
+    },
+    {
+      "label": "目标数字",
+      "ok": true,
+      "detail": "采用录制前选定的真值；识别正误另行统计",
+      "essential": true
+    },
+    {
+      "label": "结束停稳",
+      "ok": true,
+      "detail": "末尾留约 1 s 静止",
+      "essential": false
+    },
+    {
+      "label": "优质时长",
+      "ok": true,
+      "detail": "120.00 s，建议至少 8 s",
+      "essential": false
+    },
+    {
+      "label": "量程余量",
+      "ok": false,
+      "detail": "整段无接近满量程的样本",
+      "essential": false
+    },
+    {
+      "label": "发布速率",
+      "ok": true,
+      "detail": "按板端文件发布时间和样本增量估计 99.9 组/s",
+      "essential": false
+    }
+  ],
+  "n": 12000,
+  "seconds": 120.0,
+  "gaps": 0,
+  "near": 117,
+  "observed_hz": 99.89,
+  "rms": null,
+  "rules": "P2-质量规则 1.0",
+  "task_name": "数字空写",
+  "peak": 414.9,
+  "id": "20261127_215856_441432_digit",
+  "trial": {
+    "task": "digit",
+    "subject": "操作者 A",
+    "digit": "2",
+    "note": ""
+  },
+  "marks": {},
+  "hardware": {
+    "board": "启明星 Zynq-7020",
+    "port": "P2",
+    "imu": "MPU-6050",
+    "address": "0x68",
+    "odr_hz": 100,
+    "accel_g": 2,
+    "gyro_dps": 250,
+    "lowpass_hz": 1.5
+  },
+  "time_basis": "ms 由 FIFO 序号按 10 ms 重建；发布速率按板端文件发布时间独立估计。",
+  "rms_method": "标注段内分别去均值后计算原始 Z 和因果一阶 1.5 Hz 低通输出的 RMS；原始 RMS 小于 1 °/s 时不报百分比。",
+  "marker_method": "轻抖标记按最近一批的样本序号与电脑单调时钟估算，适合段级对照。"
+}

@@ -1,0 +1,236 @@
+[
+  {
+    "truth": null,
+    "output": 6,
+    "status": "已识别",
+    "stop": "button",
+    "compute_ms": 1413.52,
+    "board_ms": 2318.32,
+    "pc": {
+      "ms": 2324,
+      "method": "click"
+    },
+    "usage": null
+  },
+  {
+    "truth": null,
+    "output": null,
+    "status": "拒识",
+    "stop": "auto",
+    "compute_ms": 181.42,
+    "board_ms": 1085.23,
+    "pc": {
+      "ms": 1089,
+      "method": "clock"
+    },
+    "usage": null
+  },
+  {
+    "truth": null,
+    "output": null,
+    "status": "拒识",
+    "stop": "auto",
+    "compute_ms": 218.25,
+    "board_ms": 1142.81,
+    "pc": {
+      "ms": 1146,
+      "method": "clock"
+    },
+    "usage": null
+  },
+  {
+    "truth": null,
+    "output": null,
+    "status": "拒识",
+    "stop": "auto",
+    "compute_ms": 190.98,
+    "board_ms": 1005.84,
+    "pc": {
+      "ms": 1013,
+      "method": "clock"
+    },
+    "usage": null
+  },
+  {
+    "truth": null,
+    "output": 2,
+    "status": "已识别",
+    "stop": "auto",
+    "compute_ms": 312.41,
+    "board_ms": 1187.17,
+    "pc": {
+      "ms": 1195,
+      "method": "clock"
+    },
+    "usage": null
+  },
+  {
+    "truth": null,
+    "output": 8,
+    "status": "已识别",
+    "stop": "auto",
+    "compute_ms": 291.62,
+    "board_ms": 1176.93,
+    "pc": {
+      "ms": 1184,
+      "method": "clock"
+    },
+    "usage": null
+  },
+  {
+    "truth": null,
+    "output": 6,
+    "status": "已识别",
+    "stop": "auto",
+    "compute_ms": 1216.32,
+    "board_ms": 2035.56,
+    "pc": {
+      "ms": 2039,
+      "method": "clock"
+    },
+    "usage": null
+  },
+  {
+    "truth": null,
+    "output": 6,
+    "status": "已识别",
+    "stop": "auto",
+    "compute_ms": 1268.59,
+    "board_ms": 2167.85,
+    "pc": {
+      "ms": 2175,
+      "method": "clock"
+    },
+    "usage": null
+  },
+  {
+    "truth": null,
+    "output": null,
+    "status": "拒识",
+    "stop": "auto",
+    "compute_ms": 1386.91,
+    "board_ms": 2233.0,
+    "pc": {
+      "ms": 2239,
+      "method": "clock"
+    },
+    "usage": null
+  },
+  {
+    "truth": null,
+    "output": 9,
+    "status": "已识别",
+    "stop": "auto",
+    "compute_ms": 472.5,
+    "board_ms": 1408.03,
+    "pc": {
+      "ms": 1411,
+      "method": "clock"
+    },
+    "usage": null
+  },
+  {
+    "truth": null,
+    "output": 8,
+    "status": "已识别",
+    "stop": "auto",
+    "compute_ms": 254.75,
+    "board_ms": 1129.7,
+    "pc": {
+      "ms": 1133,
+      "method": "clock"
+    },
+    "usage": null
+  },
+  {
+    "truth": null,
+    "output": 0,
+    "status": "已识别",
+    "stop": "auto",
+    "compute_ms": 1206.25,
+    "board_ms": 2142.84,
+    "pc": {
+      "ms": 2146,
+      "method": "clock"
+    },
+    "usage": null
+  },
+  {
+    "truth": null,
+    "output": 6,
+    "status": "已识别",
+    "stop": "auto",
+    "compute_ms": 308.89,
+    "board_ms": 1186.21,
+    "pc": {
+      "ms": 1190,
+      "method": "clock"
+    },
+    "usage": null
+  },
+  {
+    "truth": null,
+    "output": 0,
+    "status": "已识别",
+    "stop": "auto",
+    "compute_ms": 1214.91,
+    "board_ms": 2213.87,
+    "pc": {
+      "ms": 2217,
+      "method": "clock"
+    },
+    "usage": null
+  },
+  {
+    "truth": null,
+    "output": 0,
+    "status": "已识别",
+    "stop": "auto",
+    "compute_ms": 1278.79,
+    "board_ms": 2021.57,
+    "pc": {
+      "ms": 2029,
+      "method": "clock"
+    },
+    "usage": null
+  },
+  {
+    "truth": null,
+    "output": 6,
+    "status": "已识别",
+    "stop": "auto",
+    "compute_ms": 313.78,
+    "board_ms": 1275.08,
+    "pc": {
+      "ms": 1280,
+      "method": "clock"
+    },
+    "usage": null
+  },
+  {
+    "truth": null,
+    "output": 6,
+    "status": "已识别",
+    "stop": "auto",
+    "compute_ms": 297.3,
+    "board_ms": 1193.26,
+    "pc": {
+      "ms": 1197,
+      "method": "clock"
+    },
+    "usage": null
+  },
+  {
+    "truth": null,
+    "output": 6,
+    "status": "已识别",
+    "stop": "auto",
+    "compute_ms": 300.81,
+    "board_ms": 1248.65,
+    "pc": {
+      "ms": 1256,
+      "method": "clock"
+    },
+    "usage": null
+  }
+]

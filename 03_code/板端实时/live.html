@@ -1,0 +1,98 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>启明星 · 实时运镜与空写</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f4;color:#173b38;font:16px/1.5 "Microsoft YaHei",sans-serif}
+main{max-width:1160px;margin:auto;padding:20px}header,.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+header{justify-content:space-between}h1{font-size:25px}button,select{font:inherit;border:1px solid #7a9692;border-radius:5px;padding:6px 13px;background:white}
+button:not(:disabled){cursor:pointer}#start{background:#17675e;color:white}#status{font-weight:bold}.shots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+canvas{width:100%;display:block;border-radius:6px;background:#dfe9e8}.shots canvas{aspect-ratio:1.8}#wave{height:120px}
+section{padding:10px 15px;background:white;border-radius:6px;margin:12px 0}#digit{font-size:36px;font-weight:bold}#detail{color:#455e5c}
+@media(max-width:600px){main{padding:9px}.shots{gap:3px}}
+</style>
+<main><header><h1>启明星实时实验台</h1><span id="status" role="status">正在连接板子</span></header>
+<div class="bar"><label>板端低通 <select id="cut"><option value="1.5">标准 · 1.5 Hz</option><option value="0.65">加强 · 0.65 Hz</option><option value="0">旁路</option></select></label><button id="zero">静止校准钟楼</button></div>
+<div class="shots"><canvas id="camRaw" aria-label="原始镜头"></canvas><canvas id="camSmooth" aria-label="平滑镜头"></canvas></div>
+<div id="pose">将小板放稳以建立钟楼零位</div>
+<section><div>板端 Z 轴角速度 · 橙色原始，绿色低通（°/s）</div><canvas id="wave" aria-label="最近四秒角速度"></canvas><small id="signal"></small></section>
+<section><div class="bar"><button id="start">开始一笔</button><button id="stop">收笔</button><button id="cancel">取消</button><output id="digit">待书写</output></div><p id="detail" aria-live="polite">看到“写”再动，写完点收笔。五秒会自动收笔。</p><p id="timing"></p>
+<div class="bar"><label>实际写了 <select id="truth"><option value="">请选择</option></select></label><button id="label">记录复测结果</button><button id="train">存为校准样本</button></div>
+<details><summary>当前握法的 0、6、9 校准</summary><p>每类各录两笔以上，亲自选实际数字，再点“存为校准样本”。启用后用新写的动作复测。</p><p id="refs"></p><button id="toggle">启用个人校准</button> <button id="newGrip">另建握法</button></details></section></main>
+<script src="/camera-lab.js"></script><script>
+"use strict";
+const $=s=>document.getElementById(s), names={waiting:"等手稳",writing:"写",tail:"收笔后保持静止",processing:"板端判读中"};
+const metrics=window.imuMetrics={wave:[],stop:[],clock:null}, stamps=[];
+let ws,phase="idle",points=[],angles=null,epoch=null,last=0,dirty=false,stopAt=null,seenResult=null,result=null,refs={},awaiting=false;
+const send=(action,value)=>{if(ws?.readyState===1)ws.send(JSON.stringify({action,value}));};
+function controls(){
+ const live=ws?.readyState===1&&last>0&&performance.now()-last<600;
+ $("status").textContent=live?"已连接 · 实板出数":ws?.readyState===1?"已连接 · 等待 P2 数据":"正在连接板子";
+ $("start").disabled=!live||phase!=="idle";$("zero").disabled=$("cut").disabled=!live||phase!=="idle";
+ $("stop").disabled=!live||phase!=="writing";$("cancel").disabled=!live||!["waiting","writing","tail"].includes(phase);
+ const canLabel=live&&phase==="idle"&&result?.trial&&!result.usage&&$("truth").value!=="";
+ $("label").disabled=!canLabel;$("train").disabled=!canLabel||!["0","6","9"].includes($("truth").value);
+ $("toggle").disabled=!live||phase!=="idle"||Object.keys(refs).length!==3||Math.min(...Object.values(refs))<2;
+ $("newGrip").disabled=!live||phase!=="idle";
+}
+function ping(){if(ws?.readyState===1)ws.send(JSON.stringify({action:"ping",id:performance.now()}));}
+function connect(){
+ ws=new WebSocket((location.protocol==="https:"?"wss://":"ws://")+location.host+"/stream");
+ ws.onopen=()=>{stamps.length=0;metrics.clock=null;ping();controls();};
+ ws.onmessage=e=>{
+  const m=JSON.parse(e.data),now=performance.now();
+  if(m.type==="pong"){
+   stamps.push({rtt:now-m.id,offset:(now+m.id)/2-m.board_ms});if(stamps.length>30)stamps.shift();
+   metrics.clock=stamps.reduce((a,b)=>a.rtt<b.rtt?a:b);return;
+  }
+  if(m.type==="wave"){
+   if(epoch!==m.epoch){points=[];epoch=m.epoch;}
+   points.push(...m.points);if(points.length>400)points.splice(0,points.length-400);
+   last=now;angles=m.angles;dirty=true;return;
+  }
+  if(m.type==="state"){
+   phase=m.phase;$("cut").value=String(m.cutoff);
+   const r=result=m.result;refs=m.refs||{};$("digit").textContent=names[phase]??(r?.candidate??r?.status??"待书写");
+   $("refs").textContent=[0,6,9].map(d=>d+" 已录 "+(refs[d]||0)+" 笔").join("　");$("toggle").textContent=m.use_grip?"关闭个人校准":"启用个人校准";
+   if(phase==="waiting"){seenResult=null;stopAt=null;$("truth").value="";$("timing").textContent="";}
+   if(phase==="writing"||phase==="tail")awaiting=true;
+   if(r?.trial && seenResult!==r.trial){
+    seenResult=r.trial;const t=stopAt;stopAt=null;
+    $("detail").textContent=(r.reason||r.status)+" · 板上收笔到结果 "+Math.round(r.stop_to_result_ms)+" ms";
+    if(awaiting)requestAnimationFrame(()=>{
+     const click=t!==null&&r.stop_source==="button";if(!click&&!metrics.clock)return;
+     const elapsed=performance.now()-(click?t:r.board_stop_ms+metrics.clock.offset);
+     if(click){metrics.stop.push(elapsed);if(metrics.stop.length>300)metrics.stop.shift();}
+     $("timing").textContent=(click?"点击收笔至绘制 ":"板上收笔至绘制（校时估算） ")+Math.round(elapsed)+" ms";
+     send("display",{trial:r.trial,method:click?"click":"clock",ms:Math.round(elapsed)});
+    });
+    awaiting=false;
+   }else if(phase!=="idle")$("detail").textContent=names[phase];
+   if(r?.usage)$("detail").textContent="已保存为"+r.usage+"记录，实际写 "+r.truth+"，输出 "+(r.candidate??r.status);
+   controls();
+  }else if(m.type==="error")$("detail").textContent=m.message;
+ };
+ ws.onclose=()=>{last=0;stopAt=null;awaiting=false;dirty=false;points=[];angles=null;controls();setTimeout(connect,1000);};
+}
+function draw(){
+ if(dirty&&points.length){
+  dirty=false;const c=$("wave"),w=c.clientWidth,h=c.clientHeight,ctx=c.getContext("2d");
+  if(c.width!==w||c.height!==h){c.width=w;c.height=h;}ctx.clearRect(0,0,w,h);
+  let bound=20;for(const p of points)bound=Math.max(bound,Math.abs(p[2]),Math.abs(p[3]));
+  for(const [k,color] of [[2,"#b36329"],[3,"#087264"]]){
+   ctx.beginPath();ctx.strokeStyle=color;let prev=-1;
+   points.forEach((p,i)=>{const x=i*w/400,y=h/2-p[k]*(h/2-4)/bound;
+    if(i===0||p[0]!==prev+1)ctx.moveTo(x,y);else ctx.lineTo(x,y);prev=p[0];});ctx.stroke();
+  }
+  if(angles){CameraLab.drawLive(angles);$("pose").textContent="板端姿态 · 左原始，右平滑";}else $("pose").textContent="请静止一秒建立姿态参考";
+  const p=points[points.length-1];$("signal").textContent="采样序号 "+p[0]+"　原始 "+p[2]+"　低通 "+p[3].toFixed(1);
+  if(metrics.clock){metrics.wave.push(performance.now()-p[1]-metrics.clock.offset);if(metrics.wave.length>3000)metrics.wave.shift();}
+ }
+ requestAnimationFrame(draw);
+}
+$("start").onclick=()=>send("start");$("stop").onclick=()=>{stopAt=performance.now();send("stop");};
+$("cancel").onclick=()=>send("cancel");$("zero").onclick=()=>send("zero");$("cut").onchange=e=>send("cutoff",Number(e.target.value));
+for(let i=0;i<10;i++)$("truth").add(new Option(String(i),String(i)));
+$("truth").onchange=controls;
+for(const [id,train] of [["label",false],["train",true]])$(id).onclick=()=>send("label",{trial:result.trial,truth:Number($("truth").value),train});
+$("toggle").onclick=()=>send("toggle_grip");$("newGrip").onclick=()=>{if(confirm("为下一组动作建立空白校准档？之前保存的数据仍在板上。"))send("new_grip");};
+setInterval(ping,750);setInterval(controls,250);controls();connect();requestAnimationFrame(draw);
+</script></html>

@@ -1,0 +1,11 @@
+# Windows PC, Python 3.11. Board-side PYNQ and LCD1 are supplied by the board image.
+numpy==2.4.6
+scipy==1.17.1
+matplotlib==3.11.0
+Pillow==12.3.0
+paramiko==5.1.0
+opencv-python-headless==5.1.0.95
+imageio-ffmpeg==0.8.2
+PyYAML==6.0.3
+h5py==3.16.0
+requests==2.34.2

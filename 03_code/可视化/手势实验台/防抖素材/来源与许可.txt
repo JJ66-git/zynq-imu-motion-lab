@@ -1,0 +1,30 @@
+运镜防抖对照 · 来源
+
+1. Linköping University, Computer Vision Laboratory
+Hannes Ovrén and Per-Erik Forssén, Spline Error Weighting for Robust Visual-Inertial Fusion, CVPR 2018.
+https://www.cvl.isy.liu.se/research/datasets/gopro-imu-dataset/
+https://zenodo.org/records/19608739
+五条研究序列来自作者发布的 GoPro-IMU。作者 ZIP 的 README.txt 指定 CC BY-SA 4.0。
+https://creativecommons.org/licenses/by-sa/4.0/
+公开序列.js 中这五条曲线、频谱和统计是本项目派生数据，沿用 CC BY-SA 4.0。
+本项目按原说明重建采样时间、校正陀螺偏置，并生成因果低通波形和统计图。
+
+2. GoPro, gpmf-parser official sample files
+https://github.com/gopro/gpmf-parser/blob/main/samples/SAMPLES.md
+https://github.com/gopro/gpmf-parser/blob/main/LICENSE.txt
+gpmf-hero5.mp4 与 gpmf-hero6.mp4 分别使用官方 hero5.mp4、hero6.mp4 的留出片段。
+本项目制作了等裁切的原始/标准/加强三联帧，使用内嵌陀螺数据估计补偿，并重新编码。
+原仓库署名与许可随附于 GoPro-AUTHORS.md 与 GoPro-LICENSE.txt。
+解码使用 https://github.com/JuanIrache/gopro-telemetry 及 gpmf-extract。
+
+3. 本课程实测
+G1-R1 至 G3-R3 来自 2026-11-27 操作者 A、启明星 Zynq-7020 和 MPU-6050 的九条正式试次。
+角速度 RMS 按轻抖标注的起点（含）、终点（不含）计算。
+
+4. Deep Online Fused Video Stabilization，WACV 2022
+Zhenmei Shi, Fuhao Shi, Wei-Sheng Lai, Chia-Kai Liang, Yingyu Liang.
+https://zhmeishi.github.io/dvs/
+https://github.com/googleinterns/deep-stabilization#data-preparation
+pixel4-run-*.mp4 均取自作者 Pixel 4 实拍 s_114_outdoor_running_trail_daytime。
+其中 full 为连续回放，a、b、c 是同一原片的三个不重叠小段。两档画面均由本项目的陀螺稳像算法生成。
+视频、帧日志、陀螺仪及 OIS 文件来自作者提供的 Google Drive 示例包。

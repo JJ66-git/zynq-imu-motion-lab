@@ -1,0 +1,98 @@
+{
+  "id": "20261129_204814_550820",
+  "mode": "本机校准",
+  "truth": 5,
+  "slot": 5,
+  "protocol": "手持六轴-v2",
+  "sensor": "MPU-6050 / P2",
+  "nominal_hz": 100,
+  "first": {
+    "candidate": null,
+    "nearest": 9,
+    "source": "公开模板",
+    "margin": 0.013,
+    "public_distance": 0.4872,
+    "reason": "距离超出公开验证范围"
+  },
+  "public_first": {
+    "candidate": null,
+    "nearest": 9,
+    "source": "公开模板",
+    "margin": 0.013,
+    "public_distance": 0.4872,
+    "reason": "距离超出公开验证范围"
+  },
+  "calibration_used": false,
+  "rows": 851,
+  "quality": {
+    "version": "手持六轴-v2",
+    "grade": "合格",
+    "checks": [
+      {
+        "name": "六轴与序号",
+        "ok": true,
+        "detail": "851 组，缺号 0；相邻序号应加 1，标称间隔 10 ms",
+        "essential": true
+      },
+      {
+        "name": "起笔前静止",
+        "ok": true,
+        "detail": "开头 1 秒保持自然握法，手和线都停稳",
+        "essential": true
+      },
+      {
+        "name": "收笔后静止",
+        "ok": true,
+        "detail": "末尾 1 秒停在收笔处，不回移",
+        "essential": true
+      },
+      {
+        "name": "完整时长",
+        "ok": true,
+        "detail": "8.51 s；完整记录 3.2–16 s",
+        "essential": true
+      },
+      {
+        "name": "确有书写动作",
+        "ok": true,
+        "detail": "中段累计 3.70 s，最长连续 3.41 s；至少 0.45 s 和 0.12 s",
+        "essential": true
+      },
+      {
+        "name": "传感器量程",
+        "ok": true,
+        "detail": "0 组接近满量程；超过 1% 需减小幅度",
+        "essential": true
+      },
+      {
+        "name": "优质量程余量",
+        "ok": true,
+        "detail": "优质要求全段无近满量程样本",
+        "essential": false
+      },
+      {
+        "name": "优质记录长度",
+        "ok": true,
+        "detail": "建议写字 2–5 秒，总长 4–12 秒",
+        "essential": false
+      },
+      {
+        "name": "提示窗覆盖",
+        "ok": false,
+        "detail": "74% 的活动样本位于书写窗；看到“写”后再动，收笔停在末端",
+        "essential": false
+      }
+    ],
+    "n": 851,
+    "missing": 0,
+    "near": 0,
+    "active_samples": 370,
+    "longest_active": 341,
+    "activity_in_window": 0.74,
+    "cues": {
+      "down": 60418,
+      "up": 60928
+    },
+    "problem": ""
+  }
+}
